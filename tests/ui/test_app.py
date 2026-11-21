@@ -43,6 +43,14 @@ def metrics(app: AppTest) -> dict[str, str]:
     return {metric.label: metric.value for metric in app.metric}
 
 
+def test_layout_css_trims_the_default_top_padding() -> None:
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    assert not app.exception
+    css = " ".join(str(getattr(html, "value", "")) for html in app.get("html"))
+    assert ".stMainBlockContainer" in css
+    assert "padding-top: 2.5rem" in css
+
+
 def test_dashboard_renders_feed_and_investigates_an_alert() -> None:
     app = AppTest.from_file(APP, default_timeout=30).run()
     assert not app.exception

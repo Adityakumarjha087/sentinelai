@@ -469,8 +469,19 @@ def network_caption(summary: dict[str, Any], shown: int) -> str:
     )
 
 
+# Streamlit leaves about 6rem above the page; a dashboard wants its title and
+# metrics on the first screen, so trim that and keep a little room on phones.
+LAYOUT_CSS = """
+<style>
+.stMainBlockContainer { padding-top: 2.5rem; }
+@media (max-width: 640px) { .stMainBlockContainer { padding-top: 1.5rem; } }
+</style>
+"""
+
+
 def main() -> None:
     st.set_page_config(page_title="SentinelAI", page_icon=":material/shield:", layout="wide")
+    st.html(LAYOUT_CSS)
     loaded = resources()
     st.title("SentinelAI", anchor=False)
     st.caption("AI SOC analyst: triage host and network alerts, map them to MITRE ATT&CK, write the incident report.")
