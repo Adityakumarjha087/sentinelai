@@ -5,6 +5,7 @@ import type { Item, Overview as OverviewData } from "@/lib/types";
 import Overview from "@/components/Overview";
 import AlertTable from "@/components/AlertTable";
 import KnowledgeBase from "@/components/KnowledgeBase";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type Tab = "overview" | "flows" | "events" | "kb";
 
@@ -64,6 +65,7 @@ export default function Page() {
           GitHub ↗
         </a>
         <span className="pill"><span className="dot" />Precomputed demo</span>
+        <ThemeToggle />
       </header>
 
       <div className="notice" role="note">
