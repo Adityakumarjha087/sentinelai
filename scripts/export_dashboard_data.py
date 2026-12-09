@@ -13,10 +13,12 @@ configured; the bundle records which analyst produced each verdict.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 from fastapi.testclient import TestClient
 
@@ -27,7 +29,7 @@ OUT = ROOT / "web" / "public" / "data"
 MAX_DETECTIONS = 500
 
 
-def parse_results(path: Path) -> dict:
+def parse_results(path: Path) -> dict[str, Any]:
     """The two markdown tables in results.md as plain dicts."""
     models, labels = [], []
     for line in path.read_text().splitlines():
@@ -46,14 +48,12 @@ def parse_results(path: Path) -> dict:
                 }
             )
         elif len(cells) == 3 and cells[0] not in ("attack label",) and not cells[0].startswith("-"):
-            try:
+            with contextlib.suppress(ValueError):
                 labels.append({"label": cells[0], "isolation_forest": float(cells[1]), "autoencoder": float(cells[2])})
-            except ValueError:
-                pass
     return {"models": models, "per_attack": labels}
 
 
-def compact_kb(path: Path) -> list[dict]:
+def compact_kb(path: Path) -> list[dict[str, Any]]:
     docs = []
     for line in path.read_text().splitlines():
         d = json.loads(line)
@@ -73,7 +73,7 @@ def compact_kb(path: Path) -> list[dict]:
     return docs
 
 
-def write(name: str, payload) -> None:
+def write(name: str, payload: Any) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(json.dumps(payload, separators=(",", ":"), default=str))
     print(f"wrote {name}: {(OUT / name).stat().st_size / 1024:.0f} KB")
@@ -86,7 +86,7 @@ def main() -> None:
     detections = client.get(f"/detections?limit={MAX_DETECTIONS}").json()
     host = client.get("/alerts?limit=500").json()
 
-    def investigate(alert: dict) -> dict:
+    def investigate(alert: dict[str, Any]) -> dict[str, Any]:
         body = client.post("/investigate", json={"alert": alert})
         body.raise_for_status()
         data = body.json()
