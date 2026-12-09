@@ -10,6 +10,8 @@ the analyst.
 
 > **Defensive use only.** This project contains no offensive tooling.
 
+**Live demo:** https://sentinelai-orpin.vercel.app — dashboard over real pipeline output (detections, investigations, incident reports, ATT&CK search), exported ahead of time so it runs without a server.
+
 ![SentinelAI dashboard: a prompt-injected Sysmon alert investigated and flagged, its incident report, the flow detector's alerts investigated and filtered to the malicious ones, what the analyst sees, and the REST API](docs/demo.gif)
 
 _Recorded with `make demo-gif` against `docker compose up` with the real
