@@ -18,6 +18,13 @@ _Recorded with `make demo-gif` against `docker compose up` with the real
 CICIDS2017 detector and ATT&CK knowledge base loaded. Investigations use the
 offline rule-based analyst, not a language model._
 
+### Hosted dashboard
+
+| Light theme | Dark theme |
+|---|---|
+| ![Dashboard overview in the light theme: headline metrics, detector comparison and recall by attack type](docs/screenshots/desktop-light.png) | ![Dashboard overview in the dark theme](docs/screenshots/desktop-dark.png) |
+| ![A flagged port-scan flow opened in the investigation drawer: verdict, anomaly score, ATT&CK technique, evidence and recommended actions](docs/screenshots/investigation-dark.png) | <img src="docs/screenshots/mobile.png" alt="Dashboard overview on a 390px-wide phone screen" width="260"> |
+
 ## Status
 
 | Phase | Scope | State |
