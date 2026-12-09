@@ -65,6 +65,9 @@ one day's file, not a live stream.
 
 ## Layout
 
+For how the pieces connect (data flow, components, storage, deployment, environment
+variables) see [WORKFLOW.md](WORKFLOW.md).
+
 ```
 sentinelai/
 ├── common/          shared settings (env-driven, no hardcoded secrets)
