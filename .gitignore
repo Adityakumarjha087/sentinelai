@@ -23,6 +23,8 @@ mlruns/
 mlartifacts/
 mlflow.db
 models/
+# Small pre-built artifacts shipped for the hosted demo (see artifacts/README.md)
+!artifacts/models/
 
 # OS / editor
 .DS_Store

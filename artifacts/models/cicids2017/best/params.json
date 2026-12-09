@@ -1,0 +1,1 @@
+{"hidden": [64, 32], "latent": 12, "epochs": 30, "batch_size": 1024, "learning_rate": 0.001, "patience": 4, "holdout_fraction": 0.1, "seed": 42, "device": "cpu"}

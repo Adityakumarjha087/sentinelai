@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sentinelai-dashboard
+    runtime: docker
+    plan: free
+    healthCheckPath: /_stcore/health
+    dockerCommand: streamlit run ui/app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true --browser.gatherUsageStats false --client.toolbarMode minimal
+    envVars:
+      - key: SENTINEL_KB_DIR
+        value: artifacts/kb
+      - key: SENTINEL_DETECTOR_DIR
+        value: artifacts/models/cicids2017/best
+      - key: SENTINEL_FEATURIZER_PATH
+        value: artifacts/featurizer.json
+      - key: SENTINEL_DEMO_FLOWS_PATH
+        value: artifacts/demo_flows.parquet

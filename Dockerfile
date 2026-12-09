@@ -32,6 +32,7 @@ COPY guardrails ./guardrails
 COPY eval ./eval
 COPY api ./api
 COPY ui ./ui
+COPY artifacts ./artifacts
 COPY .streamlit ./.streamlit
 RUN uv sync --locked --no-dev
 
